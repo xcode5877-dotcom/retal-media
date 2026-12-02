@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Heebo;src:url(Heebo-VF.ttf);font-weight:100 900}
+*{margin:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#280C34;font-family:Heebo}
+.sc{position:absolute;inset:0;overflow:hidden;opacity:0}
+.sc img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,12,52,.55) 0%,rgba(40,12,52,0) 30%,rgba(40,12,52,0) 62%,rgba(40,12,52,.75) 100%)}
+.big{position:absolute;left:70px;right:70px;text-align:center;color:#FAF4E4;font-weight:900;line-height:1.02;letter-spacing:-1px;text-shadow:0 6px 30px rgba(20,4,28,.55)}
+.label{position:absolute;right:70px;display:inline-block;background:#FAF4E4;color:#4E1E5C;font-weight:900;font-size:78px;padding:18px 40px 22px;border-radius:14px;box-shadow:0 18px 40px rgba(20,4,28,.35);transform-origin:100% 50%}
+.label small{display:block;font-size:40px;font-weight:600;color:#7a4f86;margin-top:2px}
+.tag{position:absolute;top:150px;right:70px;background:#D2AF6E;color:#280C34;font-weight:800;font-size:40px;padding:10px 26px;border-radius:999px}
+.flash{position:absolute;inset:0;background:#FAF4E4;opacity:0;pointer-events:none}
+.end{background:radial-gradient(900px 700px at 50% 30%,#5C2670,#4E1E5C 45%,#280C34)}
+.plate{position:absolute;left:50%;top:380px;width:600px;height:240px;margin-left:-300px;background:#F7F1DB;border-radius:30px;display:grid;place-items:center;box-shadow:0 30px 60px rgba(10,0,18,.45)}
+.plate img{width:470px}
+.cta{position:absolute;left:50%;top:1290px;transform:translateX(-50%);background:#D2AF6E;color:#280C34;font-weight:900;font-size:62px;padding:26px 64px;border-radius:999px;white-space:nowrap;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.min{position:absolute;left:0;right:0;top:1480px;text-align:center;color:#ECCDD2;font-weight:700;font-size:46px}
+.count{position:absolute;left:0;right:0;top:640px;text-align:center;color:#D2AF6E;font-weight:900;font-size:300px;line-height:1;text-shadow:0 10px 40px rgba(20,4,28,.6)}
+.vs{color:#D2AF6E}
+</style></head><body>
+
+<div class="sc" id="s0"><img class="bg" src="bag.jpg"><div class="shade"></div>
+  <div class="big" id="t0" style="top:230px;font-size:118px">ככה הלקוח<br>רואה אותך?</div></div>
+<div class="sc" id="s1"><img class="bg" src="dana.jpg"><div class="shade"></div>
+  <div class="big" id="t1" style="top:230px;font-size:150px">או <span class="vs">ככה.</span></div></div>
+<div class="sc" id="s2"><img class="bg" src="img_type1.jpg"><div class="shade"></div><div class="tag">איכות שמרגישים</div>
+  <div class="label" id="l2" style="bottom:300px">סגירה מגנטית<small>נסגרת בקליק. כל פעם.</small></div></div>
+<div class="sc" id="s3"><img class="bg" src="img_extra1.jpg"><div class="shade"></div><div class="tag">איכות שמרגישים</div>
+  <div class="label" id="l3" style="bottom:300px">הטבעה בזהב<small>חדה עד הפרט הכי קטן</small></div></div>
+<div class="sc" id="s4"><img class="bg" src="img_type2.jpg"><div class="shade"></div><div class="tag">איכות שמרגישים</div>
+  <div class="label" id="l4" style="bottom:300px">קרטון קשיח<small>מגיע ללקוח בדיוק כמו שיצא</small></div></div>
+<div class="sc" id="s5"><img class="bg" src="set.png" style="object-position:40% 50%"><div class="shade"></div><div class="tag">איכות שמרגישים</div>
+  <div class="label" id="l5" style="bottom:300px">בדיוק בצבעים שלך<small>הלוגו שלך, על כל אריזה</small></div></div>
+<div class="sc" id="s6"><img class="bg" src="img12_stack500.jpg"><div class="shade" style="background:rgba(40,12,52,.55)"></div>
+  <div class="count" id="cnt">0</div>
+  <div class="big" style="top:980px;font-size:84px">אריזות. כולן באותה איכות.</div></div>
+<div class="sc end" id="s7">
+  <div class="plate" id="pl"><img src="logo.png"></div>
+  <div class="big" id="t7" style="top:760px;font-size:112px">איכות שרואים<br><span class="vs">מהקופסה הראשונה.</span></div>
+  <div class="cta" id="cta">שלחו לנו וואטסאפ</div>
+  <div class="min">מינימום הזמנה 500 יחידות</div>
+</div>
+<div class="flash" id="fl"></div>
+
+<script>
+// scene start times (s). Cuts land on the beat (120 BPM = 0.5s).
+const T=[0,1.5,3.0,4.5,6.0,7.5,9.5,12.0,15.0];
+const ease=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3);
+const back=x=>{x=Math.min(1,Math.max(0,x));const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const $=id=>document.getElementById(id);
+window.render=t=>{
+  let k=0;for(let i=0;i<8;i++)if(t>=T[i])k=i;
+  for(let i=0;i<8;i++){const s=$('s'+i);s.style.opacity=i===k?1:0}
+  const lt=t-T[k],dur=T[k+1]-T[k],img=$('s'+k).querySelector('img.bg');
+  // punch-in on the cut, then slow push
+  if(img){const punch=1.18-0.12*ease(lt/0.25);img.style.transform=`scale(${punch+0.06*lt/dur})`}
+  // flash on cuts
+  $('fl').style.opacity=k>0?Math.max(0,0.55-lt*4):0;
+  if(k===0){const e=back(lt/0.35);$('t0').style.transform=`scale(${0.6+0.4*e})`;$('t0').style.opacity=Math.min(1,lt*6)}
+  if(k===1){const e=back(lt/0.3);$('t1').style.transform=`scale(${1.6-0.6*e})`;$('t1').style.opacity=Math.min(1,lt*8)}
+  if(k>=2&&k<=5){const l=$('l'+k),e=back((lt-0.12)/0.35);l.style.transform=`rotate(-2.5deg) scale(${Math.max(0,e)})`}
+  if(k===6){$('cnt').textContent=Math.round(500*ease(lt/1.6))}
+  if(k===7){$('pl').style.transform=`translateY(${(1-back(lt/0.5))*-300}px)`;$('t7').style.opacity=Math.min(1,Math.max(0,(lt-0.3)*4));
+    const c=back((lt-0.6)/0.4);$('cta').style.transform=`translateX(-50%) scale(${Math.max(0,c)*(1+0.03*Math.sin(lt*6))})`}
+};
+render(0);
+</script></body></html>
