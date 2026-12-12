@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<!-- RETAL reel 17/12 (AR): «500 كيس = 500 إعلان ماشي» — counter 1→500, grid fills on machine hits, bags walk the street -->
+<link rel="stylesheet" href="w47_common.css"><link rel="stylesheet" href="w48_common_extra.css">
+<style>
+.stk{position:absolute;left:50%;top:250px;transform:translateX(-50%) rotate(-3deg);background:#C9A77A;color:#280C34;font-weight:800;font-size:58px;
+  padding:18px 56px;border-radius:10px;white-space:nowrap;outline:4px dashed rgba(40,12,52,.35);outline-offset:-14px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.halo{position:absolute;left:140px;top:420px;width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(250,244,228,.28),rgba(250,244,228,0) 65%)}
+.big{position:absolute;left:290px;top:440px;width:500px;height:640px}
+.cap{top:1300px;font-size:88px}.capb{top:1430px;font-size:62px}
+#count{position:absolute;left:0;right:0;top:360px;text-align:center;font-weight:800;font-size:220px;color:var(--gold);direction:ltr;letter-spacing:4px;
+  text-shadow:0 10px 40px rgba(0,0,0,.4)}
+#gridbags{position:absolute;left:90px;top:640px;width:900px;display:grid;grid-template-columns:repeat(25,36px);gap:0;direction:ltr}
+#gridbags svg{width:36px;height:36px}
+.street{position:absolute;left:0;right:0;top:1060px;height:16px;background:#C9A77A}
+.street2{position:absolute;left:0;right:0;top:1076px;height:220px;background:linear-gradient(#3a1547,#280C34)}
+.dash{position:absolute;top:1170px;left:-200px;width:1500px;height:10px;background:repeating-linear-gradient(90deg,rgba(250,244,228,.5) 0 80px,transparent 80px 160px)}
+.walker{position:absolute;top:760px;width:220px;height:300px}
+.walker .tag{position:absolute;top:-70px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--plumd);font-weight:800;font-size:34px;padding:6px 22px;border-radius:30px;white-space:nowrap}
+.walker svg{width:220px;height:300px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="bag" viewBox="0 0 100 120">
+      <path d="M32 34 C32 6 68 6 68 34" fill="none" stroke="#D2AF6E" stroke-width="7"/>
+      <path d="M14 34 L86 34 L92 116 L8 116 Z" fill="#4E1E5C"/><path d="M86 34 L94 30 L99 110 L92 116 Z" fill="#3E1649"/>
+      <circle cx="50" cy="74" r="15" fill="none" stroke="#D2AF6E" stroke-width="5"/>
+    </symbol>
+    <symbol id="bagw" viewBox="0 0 100 120">
+      <path d="M32 34 C32 6 68 6 68 34" fill="none" stroke="#D2AF6E" stroke-width="5"/>
+      <path d="M14 34 L86 34 L92 116 L8 116 Z" fill="#5C2670"/>
+      <circle cx="50" cy="74" r="13" fill="#D2AF6E"/>
+    </symbol>
+  </defs>
+</svg>
+<div id="stage"><div class="grid"></div><div id="cam">
+  <div class="layer" id="hook">
+    <div class="glow"></div>
+    <div class="line xb" id="h0" style="top:620px;font-size:116px"><span class="w">أقل</span> <span class="w">طلب</span></div>
+    <div class="line xb gold" id="h1" style="top:790px;font-size:200px"><span class="w">500</span></div>
+    <div class="line sb blush" id="h2" style="top:1060px;font-size:84px"><span class="w">كتير</span> <span class="w">عليك؟</span></div>
+    <div class="line md" id="h3" style="top:1200px;font-size:58px"><span class="w">خلّينا</span> <span class="w">نحسبها</span> <span class="w">سوا</span></div>
+  </div>
+
+  <!-- S1: one bag, one customer -->
+  <div class="layer" id="s1" style="visibility:hidden"><div class="halo"></div><div class="aitag" style="top:420px">تصور إبداعي للتغليف</div>
+    <div class="stk">كيس واحد</div>
+    <svg class="big" id="b1"><use href="#bag"/></svg>
+    <div class="line xb cap" id="c1"><span class="w">زبون</span> <span class="w">طالع</span> <span class="w">من</span> <span class="w">محلك</span></div>
+    <div class="line sb blush capb" id="d1"><span class="w">ومعه</span> <span class="w">اسمك</span> <span class="w">بإيده</span></div>
+  </div>
+
+  <!-- S2: counter 1 -> 500, grid fills -->
+  <div class="layer" id="s2" style="visibility:hidden">
+    <div class="stk" style="top:200px">بالمصنع</div>
+    <div id="count">1</div>
+    <div id="gridbags"></div>
+    <div class="line xb cap" id="c2" style="top:1400px"><span class="w">500</span> <span class="w">كيس</span></div>
+    <div class="line sb gold capb" id="d2" style="top:1530px"><span class="w">=</span> <span class="w">500</span> <span class="w">زبون</span></div>
+  </div>
+
+  <!-- S3: the street -->
+  <div class="layer" id="s3" style="visibility:hidden">
+    <div class="stk">بالشارع</div>
+    <div class="street2"></div><div class="dash" id="dash"></div><div class="street"></div>
+    <div class="walker" id="wk1" style="left:-260px"><div class="tag">إعلان</div><svg><use href="#bagw"/></svg></div>
+    <div class="walker" id="wk2" style="left:-260px"><div class="tag">إعلان</div><svg><use href="#bagw"/></svg></div>
+    <div class="walker" id="wk3" style="left:-260px"><div class="tag">إعلان</div><svg><use href="#bagw"/></svg></div>
+    <div class="line xb cap" id="c3" style="top:1380px"><span class="w">يعني</span> <span class="w">500</span> <span class="w">إعلان</span></div>
+    <div class="line sb gold capb" id="d3" style="top:1510px"><span class="w">ماشي</span> <span class="w">بالبلد</span></div>
+  </div>
+
+  <div class="layer" id="mid" style="visibility:hidden">
+    <div class="line xb" id="m1" style="top:760px;font-size:104px"><span class="w">مش</span> <span class="w">كتير…</span></div>
+    <div class="line xb gold" id="m2" style="top:920px;font-size:112px"><span class="w">هاد</span> <span class="w">إعلانك</span></div>
+  </div>
+
+  <div class="layer" id="end" style="visibility:hidden">
+    <div class="glow" style="top:200px"></div>
+    <div class="plate" id="plate"><img src="../../logo.png"></div>
+    <div class="line xb" id="e1" style="top:770px;font-size:92px"><span class="w">كيسك</span> <span class="w">بهويتك</span></div>
+    <div class="line xb gold" id="e2" style="top:900px;font-size:92px"><span class="w">من</span> <span class="w">500</span> <span class="w">قطعة</span></div>
+    <div class="pill" id="pill">راسلنا على واتساب</div>
+    <div class="line md blush" id="e3" style="top:1350px;font-size:50px">أقل طلب 500 قطعة</div>
+  </div>
+  <div id="flash"></div>
+</div>
+<div id="progbg"></div><div id="prog"></div>
+</div>
+<script src="node_modules/gsap/dist/gsap.min.js"></script>
+<script src="w47_common.js"></script>
+<script>
+const D = 16.0; base(D);
+function hit(t,k=1){ shake(t,k); flash(t,0.35); }
+function sticker(s,t){ tl.from(s+' .stk',{scale:0,rotation:-30,duration:0.3,ease:'back.out(3)'},t); }
+
+// build 500 mini bags
+const g = document.getElementById('gridbags');
+for(let i=0;i<500;i++){ const s=document.createElementNS('http://www.w3.org/2000/svg','svg'); s.setAttribute('class','mb');
+  const u=document.createElementNS('http://www.w3.org/2000/svg','use'); u.setAttribute('href','#bagw'); s.appendChild(u); g.appendChild(s); }
+
+// hook
+tl.from('#h0 .w',{scale:3,opacity:0,filter:'blur(40px)',duration:0.3,ease:'expo.out',stagger:0.14},0.15); hit(0.4,1);
+tl.from('#h1 .w',{scale:4,opacity:0,filter:'blur(40px)',duration:0.3,ease:'expo.out'},0.7); hit(0.95,1.3);
+words('#h2',1.35,0.14); words('#h3',1.85,0.1);
+leave('#hook',2.6,'x');
+
+// S1 one bag drops (stop-motion boil)
+enter('#s1',2.75,'x'); hit(2.8,1); sticker('#s1',2.8);
+tl.from('#b1',{y:-900,duration:0.25,ease:'power3.in'},3.0); hit(3.25,0.9);
+let r=17; const rnd=()=>{ r=(r*9301+49297)%233280; return r/233280-0.5; };
+for(let t=3.3;t<5.3;t+=0.125) tl.set('#b1',{x:rnd()*10,y:rnd()*8,rotation:rnd()*2},t);
+words('#c1',3.3,0.12); words('#d1',4.2,0.1);
+leave('#s1',5.4,'z');
+
+// S2 counter + grid (machine hits on 100/250/500)
+enter('#s2',5.6,'y'); hit(5.65,1); sticker('#s2',5.65);
+const cnt={v:1}; const el=document.getElementById('count');
+tl.to(cnt,{v:500,duration:2.4,ease:'power2.in',onUpdate:()=>{el.textContent=Math.round(cnt.v);}},5.9);
+tl.from('#gridbags .mb',{scale:0,opacity:0,duration:0.12,stagger:(i)=>2.4*Math.sqrt(i/500)},5.9);
+hit(7.2,0.6); hit(7.85,0.8); hit(8.3,1.4);
+tl.fromTo('#count',{scale:1},{scale:1.25,duration:0.12,yoyo:true,repeat:1},8.3);
+words('#c2',8.45,0.12); words('#d2',8.9,0.12);
+leave('#s2',10.0,'x');
+
+// S3 street walkers
+enter('#s3',10.15,'-x'); hit(10.2,1); sticker('#s3',10.2);
+tl.to('#dash',{x:-320,duration:2.0,ease:'none'},10.2);
+[['#wk1',10.3],['#wk2',10.6],['#wk3',10.9]].forEach(([s,t])=>{
+  tl.fromTo(s,{left:-260},{left:1120,duration:1.9,ease:'none'},t);
+  for(let k=0;k<8;k++) tl.to(s+' svg',{y:-18,rotation:(k%2?-6:6),duration:0.12,yoyo:true,repeat:1,ease:'sine.inOut'},t+k*0.24);
+});
+words('#c3',10.55,0.12); words('#d3',11.3,0.12);
+leave('#s3',12.3,'z');
+
+// mid
+show('#mid',12.45); words('#m1',12.5,0.13);
+tl.from('#m2 .w',{scale:3,opacity:0,filter:'blur(40px)',duration:0.3,ease:'expo.out',stagger:0.12},12.95); hit(13.1,1.2);
+tl.to('#mid',{opacity:0,duration:0.15},13.5); hide('#mid',13.65);
+endCard(13.7);
+finish();
+</script></body></html>
