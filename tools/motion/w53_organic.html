@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<!-- RETAL organic reels w53 (20/12 he_which, 24/12 he_steps)  ⛔ no cups -->
+<link rel="stylesheet" href="w47_common.css"><link rel="stylesheet" href="w48_common_extra.css">
+<style>
+@font-face{font-family:HB;src:url(../../fonts/Heebo-VF.ttf);font-weight:100 900}
+body.he #stage{font-family:HB} body.he .xb{font-weight:900}
+.frame{position:absolute;left:40px;right:40px;top:230px;height:1080px;border-radius:36px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.frame img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+.grain{position:absolute;inset:0;opacity:.10;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.stk{position:absolute;background:#C9A77A;color:#280C34;font-weight:800;font-size:50px;padding:14px 40px;border-radius:10px;white-space:nowrap;
+  outline:4px dashed rgba(40,12,52,.35);outline-offset:-12px;box-shadow:0 12px 30px rgba(0,0,0,.35);z-index:6}
+.stk.g{background:var(--gold)}
+.cap{top:1370px;font-size:96px}.cap2{top:1500px;font-size:62px}
+.ai{position:absolute;top:252px;left:66px;font-weight:500;font-size:26px;color:#280C34;background:rgba(250,244,228,.9);padding:8px 20px;border-radius:30px;z-index:7}
+.bar{position:absolute;top:230px;width:14px;height:1080px;left:1080px;background:var(--gold);box-shadow:0 0 50px 12px rgba(210,175,110,.75);z-index:8}
+.plain{position:absolute;inset:0;background:#EFE9DE}
+.plain svg{position:absolute;left:140px;top:220px;width:720px;height:720px}
+.big{position:absolute;left:0;right:0;top:470px;text-align:center;font-weight:800;font-size:330px;line-height:1;color:var(--gold);direction:ltr}
+.dots{position:absolute;left:115px;top:930px;width:850px;display:grid;grid-template-columns:repeat(50,1fr);gap:5px}
+.dots i{display:block;aspect-ratio:1;background:var(--gold);border-radius:3px;opacity:.15}
+.year{position:absolute;left:0;right:0;top:520px;text-align:center;font-weight:800;font-size:300px;line-height:1;direction:ltr;color:var(--ivory)}
+.year .d{display:inline-block;position:relative;overflow:hidden;height:300px;vertical-align:top}
+.year .d span{display:block}
+</style></head><body>
+<div id="stage"><div class="grid" id="grid"></div><div id="cam">
+
+  <div class="layer" id="hook">
+    <div class="glow" id="hglow"></div>
+    <div id="hookArt"></div>
+    <div class="line xb" id="h1" style="top:930px;font-size:96px"></div>
+    <div class="line xb gold" id="h2" style="top:1060px;font-size:96px"></div>
+  </div>
+
+  <div class="layer" id="s1" style="visibility:hidden">
+    <div class="frame" id="f1"><img id="p1"><div class="plain" id="pl1"><svg viewBox="0 0 900 900"><ellipse cx="450" cy="770" rx="330" ry="40" fill="#000" opacity=".18"/>
+      <path d="M150 420 L450 520 L450 770 L150 670 Z" fill="#E2D9C8"/><path d="M450 520 L750 420 L750 670 L450 770 Z" fill="#F3EEE4"/><path d="M150 420 L450 320 L750 420 L450 520 Z" fill="#fff"/></svg></div><div class="grain"></div></div>
+    <div class="ai" id="ai1"></div><div class="bar" id="bar1"></div>
+    <div class="stk" id="k1a" style="top:300px;right:90px;transform:rotate(-4deg)"></div>
+    <div class="stk g" id="k1b" style="top:300px;left:90px;transform:rotate(3deg);visibility:hidden"></div>
+    <div class="line xb cap" id="c1"></div>
+    <div class="line sb blush cap2" id="d1"></div>
+  </div>
+
+  <div class="layer" id="s2" style="visibility:hidden">
+    <div class="frame" id="f2"><img id="p2"><div class="grain"></div></div>
+    <div class="ai" id="ai2"></div>
+    <div class="stk" id="t1"></div><div class="stk g" id="t2"></div><div class="stk" id="t3"></div>
+    <div class="line xb cap" id="c2"></div>
+    <div class="line sb blush cap2" id="d2"></div>
+  </div>
+
+  <div class="layer" id="s3" style="visibility:hidden">
+    <div class="stk" id="k3" style="left:50%;top:300px;transform:translateX(-50%) rotate(-3deg)"></div>
+    <div class="big" id="num">0</div>
+    <div class="dots" id="dots"></div>
+    <div class="line xb cap" id="c3" style="top:1380px"></div>
+    <div class="line sb blush cap2" id="d3" style="top:1510px"></div>
+  </div>
+
+  <div class="layer" id="mid" style="visibility:hidden">
+    <div class="line xb" id="m1" style="top:780px;font-size:104px"></div>
+    <div class="line xb gold" id="m2" style="top:930px;font-size:124px"></div>
+  </div>
+
+  <div class="layer" id="end" style="visibility:hidden">
+    <div class="glow" style="top:200px"></div>
+    <div class="plate" id="plate"><img src="../../logo.png"></div>
+    <div class="line xb" id="e1" style="top:770px;font-size:86px"></div>
+    <div class="line xb gold" id="e2" style="top:895px;font-size:86px"></div>
+    <div class="pill" id="pill"></div>
+    <div class="line md blush" id="e3" style="top:1350px;font-size:50px"></div>
+  </div>
+  <div id="flash"></div>
+</div>
+<div id="progbg"></div><div id="prog"></div>
+</div>
+<script src="node_modules/gsap/dist/gsap.min.js"></script>
+<script src="w47_common.js"></script>
+<script>
+const V = new URLSearchParams(location.search).get('v') || 'he_which';
+const P = '../../photos/';
+const C = {
+ he_which: {hook:'q', h1:'איזו קופסה', h2:'הייתם קונים?', ai:'הדמיית אריזה',
+   s1:{img:'ny_before_after.jpg', mode:'pan', a:'בלי מיתוג', b:'עם הלוגו שלך', c:'אותה קופסה', d:'רק שהשם שלך עליה'},
+   s2:{img:'../gen/img7_gift.png', tags:[['קופסה',560,330],['סרט',300,560],['כרטיס',760,860]], c:'הלקוח זוכר', d:'מי ארז לו יפה'},
+   s3:{k:'מינימום', c:'500 יחידות בלבד', d:'גם לעסק קטן'},
+   mid:['האריזה','היא הפרסומת'], end:['הקופסה שלך','עם השם שלך'], pill:'שלחו לנו בוואטסאפ', e3:'מינימום 500 יחידות'},
+ he_steps: {hook:'steps', h1:'אריזה ממותגת', h2:'ב־3 צעדים', ai:'הדמיית אריזה',
+   s1:{img:'../gen/img8_cover.png', mode:'wipe', a:'שלב 1', b:'מידות + לוגו', c:'שולחים מידות ולוגו', d:'בוואטסאפ, בלי טפסים'},
+   s2:{img:'../gen/img6_set.png', tags:[['קופסה',560,330],['שקית',300,560],['כרטיס',760,860]], c:'שלב 2: בוחרים', d:'קופסאות, שקיות או כרטיסים'},
+   s3:{k:'שלב 3', c:'הדפסה', d:'מינימום 500 יחידות'},
+   mid:['זהו','אין שלב רביעי'], end:['שלחו מידות','ולוגו'], pill:'שלחו לנו בוואטסאפ', e3:'מינימום 500 יחידות'},
+}[V];
+if (V.endsWith('_he')) { document.body.classList.add('he'); document.documentElement.lang='he'; }
+const W = s => s.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');
+const set = (id, s) => document.getElementById(id).innerHTML = W(s);
+set('h1',C.h1); set('h2',C.h2); set('c1',C.s1.c); set('d1',C.s1.d); set('c2',C.s2.c); set('d2',C.s2.d);
+set('c3',C.s3.c); set('d3',C.s3.d); set('m1',C.mid[0]); set('m2',C.mid[1]); set('e1',C.end[0]); set('e2',C.end[1]);
+pill.textContent=C.pill; e3.textContent=C.e3; ai1.textContent=ai2.textContent=C.ai;
+k1a.textContent=C.s1.a; k1b.textContent=C.s1.b; k3.textContent=C.s3.k;
+p1.src=P+C.s1.img; p2.src=P+C.s2.img; if(C.s1.mode==='wipe') document.querySelector('#pl1 svg').style.opacity=1;
+C.s2.tags.forEach(([t,x,y],i)=>{ const e=document.getElementById('t'+(i+1)); e.textContent=t; e.style.left=(x-150)+'px'; e.style.top=(230+y-40)+'px'; e.style.transform=`rotate(${[-4,3,-2][i]}deg)`; });
+for(let i=0;i<500;i++) dots.appendChild(document.createElement('i'));
+if (C.hook==='q') hookArt.innerHTML = `<div class="year" id="yr" style="font-size:420px;top:420px"><span class="gold">?</span></div>`;
+else hookArt.innerHTML = `<div class="year" id="yr" style="font-size:240px;top:560px">1<span class="gold">·</span>2<span class="gold">·</span>3</div>`;
+
+const D = 15.5; base(D);
+function hit(t,k=1){ shake(t,k); flash(t,0.3); }
+const RTL = C===undefined?1:1;
+// HOOK
+tl.fromTo('#hglow',{scale:.6,opacity:0},{scale:1.1,opacity:1,duration:.8,ease:'power2.out'},0);
+tl.from('#yr',{scale:1.6,opacity:0,filter:'blur(30px)',duration:.35,ease:'expo.out'},0.05); hit(0.35,1);
+tl.to('#yr',{rotation:C.hook==='q'?12:0,scale:1.12,duration:.27,ease:'back.inOut(2.5)'},0.85); hit(1.12,1.3);
+tl.from('#h1 .w',{x:-120,opacity:0,filter:'blur(24px)',duration:.32,ease:'power3.out',stagger:.09},1.25);
+tl.from('#h2 .w',{scale:2.4,opacity:0,filter:'blur(30px)',duration:.3,ease:'expo.out',stagger:.12},1.7); hit(1.85,0.9);
+leave('#hook',2.55,'x');
+
+// S1 — plain → branded
+enter('#s1',2.7,'x'); hit(2.75,0.9);
+tl.from('#k1a',{scale:0,rotation:-30,duration:.3,ease:'back.out(3)'},3.0);
+words('#c1',3.1,0.12);
+if (C.s1.mode==='pan'){
+  tl.set('#pl1',{display:'none'},0);
+  tl.fromTo('#p1',{scale:1.6,xPercent:22,yPercent:10},{scale:1.6,xPercent:22,yPercent:10,duration:.01},2.7);
+  tl.to('#p1',{xPercent:-20,duration:.55,ease:'power3.inOut'},4.0); hit(4.55,1.2);
+  tl.to('#p1',{scale:1.3,xPercent:-12,yPercent:4,duration:1.4,ease:'power2.out'},4.6);
+} else {
+  tl.fromTo('#p1',{scale:1.15},{scale:1.0,duration:3,ease:'power1.out'},2.7);
+  tl.fromTo('#pl1',{clipPath:'inset(0 0 0 0%)'},{clipPath:'inset(0 0 0 100%)',duration:.6,ease:'power2.inOut'},4.0);
+  tl.fromTo('#bar1',{left:1080},{left:30,duration:.6,ease:'power2.inOut'},4.0); tl.set('#bar1',{opacity:0},4.62); hit(4.6,1.2);
+}
+tl.to('#k1a',{scale:0,duration:.18,ease:'power2.in'},4.0);
+show('#k1b',4.6); tl.from('#k1b',{scale:0,rotation:30,duration:.32,ease:'back.out(3)'},4.6);
+words('#d1',4.8,0.1);
+leave('#s1',5.9,'z');
+
+// S2 — what we print
+enter('#s2',6.05,'-x'); hit(6.1,0.9);
+tl.fromTo('#p2',{scale:1.18},{scale:1.02,duration:3.2,ease:'power1.out'},6.05);
+['#t1','#t2','#t3'].forEach((s,i)=>{ tl.from(s,{scale:0,rotation:-35,duration:.28,ease:'back.out(3)'},6.55+i*0.42); });
+words('#c2',6.4,0.12); words('#d2',7.9,0.09);
+let r=5; const rnd=()=>{ r=(r*9301+49297)%233280; return r/233280-0.5; };
+for(let t=6.6;t<9.0;t+=0.125) tl.set('#t1,#t2,#t3',{x:()=>rnd()*6,y:()=>rnd()*5},t);
+leave('#s2',9.05,'x');
+
+// S3 — 500
+enter('#s3',9.2,'y'); hit(9.25,1);
+tl.from('#k3',{scale:0,rotation:-30,duration:.3,ease:'back.out(3)'},9.35);
+const o={v:0}; tl.to(o,{v:500,duration:1.3,ease:'power2.out',onUpdate:()=>num.textContent=Math.round(o.v)},9.5);
+tl.to('#dots i',{opacity:1,duration:.05,stagger:{each:1.3/500,from:'end'}},9.5);
+hit(10.85,1.3); tl.from('#num',{scale:1.25,duration:.35,ease:'back.out(3)'},10.82);
+words('#c3',10.95,0.12); words('#d3',11.35,0.09);
+leave('#s3',12.15,'z');
+
+// MID
+show('#mid',12.3); words('#m1',12.32,0.12);
+tl.from('#m2 .w',{scale:3,opacity:0,filter:'blur(40px)',duration:.3,ease:'expo.out',stagger:.1},12.75); hit(12.85,1.2);
+tl.to('#mid',{opacity:0,duration:.15},13.3); hide('#mid',13.45);
+endCard(13.5);
+finish();
+</script></body></html>
